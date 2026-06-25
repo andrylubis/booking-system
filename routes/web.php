@@ -28,12 +28,12 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // Rooms & Bookings
-    Route::resource('rooms', RoomController::class);
+    Route::resource('rooms', RoomController::class)->middleware('role:Super Admin|Admin');
     Route::resource('room-bookings', RoomBookingController::class);
     Route::get('/api/room-bookings', [RoomBookingController::class, 'apiGetBookings'])->name('room-bookings.api');
 
     // Vehicles & Bookings
-    Route::resource('vehicles', \App\Http\Controllers\VehicleController::class);
+    Route::resource('vehicles', \App\Http\Controllers\VehicleController::class)->middleware('role:Super Admin|Admin');
     Route::resource('vehicle-bookings', \App\Http\Controllers\VehicleBookingController::class);
     Route::get('/api/vehicle-bookings', [\App\Http\Controllers\VehicleBookingController::class, 'apiGetBookings'])->name('vehicle-bookings.api');
 

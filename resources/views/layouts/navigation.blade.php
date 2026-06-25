@@ -22,9 +22,15 @@
                         {{ __('Booking Kendaraan') }}
                     </x-nav-link>
                     @hasanyrole('Super Admin|Admin')
-                    <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
-                        {{ __('Manajemen User') }}
-                    </x-nav-link>
+                        <x-nav-link :href="route('rooms.index')" :active="request()->routeIs('rooms.*')">
+                            {{ __('Manajemen Ruangan') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('vehicles.index')" :active="request()->routeIs('vehicles.*')">
+                            {{ __('Manajemen Kendaraan') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
+                            {{ __('Manajemen User') }}
+                        </x-nav-link>
                     @endhasanyrole
                 </div>
             </div>
@@ -88,6 +94,12 @@
                 {{ __('Booking Kendaraan') }}
             </x-responsive-nav-link>
             @hasanyrole('Super Admin|Admin')
+            <x-responsive-nav-link :href="route('rooms.index')" :active="request()->routeIs('rooms.*')">
+                {{ __('Manajemen Ruangan') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('vehicles.index')" :active="request()->routeIs('vehicles.*')">
+                {{ __('Manajemen Kendaraan') }}
+            </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
                 {{ __('Manajemen User') }}
             </x-responsive-nav-link>
